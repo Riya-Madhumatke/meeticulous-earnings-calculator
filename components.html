@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Components | Earnings Calculator</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+
+  <style>
+    .showcase {
+      padding: 32px 0 64px;
+      display: grid;
+      gap: 32px;
+    }
+
+    .showcase-block {
+      display: grid;
+      gap: 14px;
+    }
+
+    .showcase-block > h2 {
+      font-size: 1.1rem;
+    }
+
+    .state-grid {
+      display: grid;
+      gap: 20px;
+      grid-template-columns: 1fr;
+    }
+
+    .state-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--ink-soft);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 8px;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .force-hover {
+      background: var(--brand-dark) !important;
+      color: #fff !important;
+    }
+
+    .force-focus {
+      box-shadow: var(--focus) !important;
+    }
+
+    .showcase-note {
+      color: var(--ink-soft);
+      font-size: 0.85rem;
+      line-height: 1.6;
+      margin-top: 8px;
+    }
+
+    @media (min-width: 720px) {
+      .state-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container nav">
+      <span class="logo">Meeticulous</span>
+      <a class="btn btn-ghost btn-sm" href="index.html">
+        Back to calculator
+      </a>
+    </div>
+  </header>
+
+  <main class="container showcase">
+
+    <div>
+      <h1>Components</h1>
+      <p class="lead">
+        Every reusable component of the earnings calculator, including its different states.
+      </p>
+    </div>
+
+    <!-- 1. Input field -->
+    <section class="showcase-block">
+      <h2>1. Input field (slider + number)</h2>
+
+      <div class="state-grid">
+
+        <div class="card">
+          <p class="state-label">Default</p>
+
+          <div class="field">
+            <div class="field-head">
+              <label for="s1">Price per session</label>
+              <span class="unit">₹ / session</span>
+            </div>
+
+            <div class="slider-row">
+              <input
+                type="range"
+                id="s1"
+                class="range"
+                min="500"
+                max="50000"
+                value="5000"
+                style="--p: 9%"
+              />
+
+              <div class="num-wrap" data-prefix="₹">
+                <input
+                  class="num"
+                  type="number"
+                  value="5000"
+                  aria-label="Price per session"
+                />
+              </div>
+            </div>
+
+            <p class="hint">Between ₹500 and ₹50,000</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <p class="state-label">Focus</p>
+
+          <div class="field">
+            <div class="field-head">
+              <label for="s2">Price per session</label>
+              <span class="unit">₹ / session</span>
+            </div>
+
+            <div class="slider-row">
+              <input
+                type="range"
+                id="s2"
+                class="range"
+                min="500"
+                max="50000"
+                value="5000"
+                style="--p: 9%"
+              />
+
+              <div class="num-wrap force-focus" data-prefix="₹">
+                <input
+                  class="num"
+                  type="number"
+                  value="5000"
+                  aria-label="Price per session"
+                />
+              </div>
+            </div>
+
+            <p class="hint">Between ₹500 and ₹50,000</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <p class="state-label">Error</p>
+
+          <div class="field is-invalid">
+            <div class="field-head">
+              <label for="s3">Price per session</label>
+              <span class="unit">₹ / session</span>
+            </div>
+
+            <div class="slider-row">
+              <input
+                type="range"
+                id="s3"
+                class="range"
+                min="500"
+                max="50000"
+                value="500"
+                style="--p: 0%"
+              />
+
+              <div class="num-wrap" data-prefix="₹">
+                <input
+                  class="num"
+                  type="number"
+                  value="100"
+                  aria-invalid="true"
+                  aria-label="Invalid price per session"
+                />
+              </div>
+            </div>
+
+            <p class="error">
+              Price ₹500 se ₹50,000 ke beech honi chahiye.
+            </p>
+          </div>
+        </div>
+
+        <div class="card">
+          <p class="state-label">Filled (high value)</p>
+
+          <div class="field">
+            <div class="field-head">
+              <label for="s4">Products, courses &amp; memberships</label>
+              <span class="unit">₹ / month</span>
+            </div>
+
+            <div class="slider-row">
+              <input
+                type="range"
+                id="s4"
+                class="range"
+                min="0"
+                max="200000"
+                value="100000"
+                style="--p: 50%"
+              />
+
+              <div class="num-wrap" data-prefix="₹">
+                <input
+                  class="num"
+                  type="number"
+                  value="100000"
+                  aria-label="Monthly product sales"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 2. Buttons -->
+    <section class="showcase-block">
+      <h2>2. Buttons</h2>
+
+      <div class="card">
+
+        <p class="state-label">Primary</p>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary">
+            Start on Pro
+          </button>
+
+          <button type="button" class="btn btn-primary force-hover">
+            Hover
+          </button>
+
+          <button type="button" class="btn btn-primary force-focus">
+            Focus
+          </button>
+
+          <button type="button" class="btn btn-primary" disabled>
+            Disabled
+          </button>
+        </div>
+
+        <p class="state-label" style="margin-top:20px">
+          Outline
+        </p>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-outline">
+            Get started
+          </button>
+
+          <button
+            type="button"
+            class="btn btn-outline"
+            style="background: var(--brand-tint)"
+          >
+            Hover
+          </button>
+        </div>
+
+        <p class="state-label" style="margin-top:20px">
+          Ghost
+        </p>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-ghost btn-sm">
+            Get started free
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 3. Toggle -->
+    <section class="showcase-block">
+      <h2>3. Period toggle</h2>
+
+      <div class="card">
+        <div
+          class="toggle"
+          role="group"
+          aria-label="Show earnings per"
+          style="background: var(--brand-tint)"
+        >
+          <button
+            type="button"
+            class="toggle-btn is-active"
+            aria-pressed="true"
+          >
+            Yearly
+          </button>
+
+          <button
+            type="button"
+            class="toggle-btn"
+            aria-pressed="false"
+          >
+            Monthly
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Result card -->
+    <section class="showcase-block">
+      <h2>4. Result card</h2>
+
+      <aside class="card result" style="max-width: 420px">
+
+        <div class="result-top">
+          <p class="result-label">With Pro, you keep</p>
+
+          <div class="toggle" role="group" aria-label="Result period">
+            <button
+              type="button"
+              class="toggle-btn is-active"
+              aria-pressed="true"
+            >
+              Yearly
+            </button>
+
+            <button
+              type="button"
+              class="toggle-btn"
+              aria-pressed="false"
+            >
+              Monthly
+            </button>
+          </div>
+        </div>
+
+        <p class="result-amount">₹7,18,801</p>
+        <p class="result-period">per year</p>
+
+        <p class="result-diff">
+          ₹63,601 more than Starter
+        </p>
+
+        <div class="breakdown">
+          <div class="breakdown-row">
+            <span>Starter</span>
+            <strong>₹6,55,200</strong>
+          </div>
+
+          <div class="breakdown-row">
+            <span>Pro</span>
+            <strong>₹7,18,801</strong>
+          </div>
+
+          <div class="breakdown-row">
+            <span>Typical platform (assumed 12%)</span>
+            <strong>₹6,33,600</strong>
+          </div>
+        </div>
+
+        <p class="showcase-note">
+          Example calculation: ₹5,000 per session, 12 sessions per month
+          and no product sales.
+        </p>
+
+      </aside>
+    </section>
+
+    <!-- 5. Plan card -->
+    <section class="showcase-block">
+      <h2>5. Plan card</h2>
+
+      <div class="plan-grid">
+
+        <article class="plan card">
+          <h3>Starter</h3>
+
+          <p class="plan-sub">
+            Free to start · 9% per appointment
+          </p>
+
+          <p class="plan-amount">₹6,55,200</p>
+          <p class="plan-note">you keep per year</p>
+
+          <ul class="features">
+            <li>Unlimited services, bookings &amp; products</li>
+            <li>Booking page + payments</li>
+          </ul>
+
+          <button type="button" class="btn btn-outline btn-block">
+            Get started
+          </button>
+        </article>
+
+        <article class="plan card plan-recommended">
+          <span class="badge">Recommended</span>
+
+          <h3>Pro</h3>
+
+          <p class="plan-sub">
+            0% on appointments · ₹1,199 / year
+          </p>
+
+          <p class="plan-amount">₹7,18,801</p>
+          <p class="plan-note">you keep per year</p>
+
+          <ul class="features">
+            <li>0% commission on appointments</li>
+            <li>Client CRM + full history</li>
+          </ul>
+
+          <button type="button" class="btn btn-primary btn-block">
+            Start on Pro
+          </button>
+        </article>
+
+      </div>
+
+      <p class="showcase-note">
+        Plan amounts use the same example inputs shown in the result card.
+      </p>
+    </section>
+
+    <!-- 6. Comparison bar -->
+    <section class="showcase-block">
+      <h2>6. Comparison bar</h2>
+
+      <div class="card">
+        <div class="bar-list">
+
+          <div class="bar-row">
+            <span class="bar-label">Starter</span>
+
+            <div class="bar-track">
+              <div class="bar-fill" style="width: 91.15%"></div>
+            </div>
+
+            <span class="bar-value">₹6,55,200</span>
+          </div>
+
+          <div class="bar-row">
+            <span class="bar-label">Pro</span>
+
+            <div class="bar-track">
+              <div
+                class="bar-fill bar-fill-primary"
+                style="width: 100%"
+              ></div>
+            </div>
+
+            <span class="bar-value">₹7,18,801</span>
+          </div>
+
+          <div class="bar-row">
+            <span class="bar-label">Typical platform</span>
+
+            <div class="bar-track">
+              <div
+                class="bar-fill bar-fill-muted"
+                style="width: 88.15%"
+              ></div>
+            </div>
+
+            <span class="bar-value">₹6,33,600</span>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Fee row -->
+    <section class="showcase-block">
+      <h2>7. Fee row (mobile) and table row (desktop)</h2>
+
+      <ul class="fee-cards">
+
+        <li class="fee-card">
+          <div>
+            <strong>Topmate, your own link</strong>
+            <span>10% + 18% GST on fee</span>
+          </div>
+
+          <b>₹84,960</b>
+        </li>
+
+        <li class="fee-card fee-card-highlight">
+          <div>
+            <strong>Meeticulous Pro</strong>
+            <span>0% on appointments</span>
+          </div>
+
+          <b>₹1,199</b>
+        </li>
+
+      </ul>
+
+      <p class="showcase-note">
+        Fee comparison is illustrative. Verify the platform fee and GST
+        assumptions against the latest official pricing before submission.
+      </p>
+    </section>
+
+    <!-- 8. Details -->
+    <section class="showcase-block">
+      <h2>8. Details (collapsed and open)</h2>
+
+      <details class="details card">
+        <summary>How we calculate this</summary>
+
+        <p>
+          This is an illustrative estimate based on the fee assumptions
+          displayed in the calculator. Actual earnings may vary depending
+          on applicable taxes, payment gateway charges and other fees.
+        </p>
+      </details>
+
+      <details class="details card" open>
+        <summary>How we calculate this</summary>
+
+        <p>
+          This is an illustrative estimate based on the fee assumptions
+          displayed in the calculator. Actual earnings may vary depending
+          on applicable taxes, payment gateway charges and other fees.
+        </p>
+      </details>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2026 Meeticulous. All rights reserved.</p>
+    </div>
+  </footer>
+
+</body>
+</html>

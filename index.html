@@ -1,0 +1,672 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+
+  <title>Earnings Calculator | Meeticulous</title>
+
+  <meta
+    name="description"
+    content="Set your price and monthly sessions to see what you keep on each plan."
+  />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container nav">
+
+      <span class="logo">Meeticulous</span>
+
+      <button
+        class="btn btn-ghost btn-sm"
+        type="button"
+        aria-label="Get started free"
+      >
+        Get started free
+      </button>
+
+    </div>
+  </header>
+
+
+  <main class="container">
+
+    <!-- Hero Section -->
+    <section class="hero">
+
+      <p class="eyebrow">
+        For people who get paid for their time
+      </p>
+
+      <h1>
+        Your time. Your rules. More money in your pocket.
+      </h1>
+
+      <p class="lead">
+        Set your price and how often you book.
+        We'll show what you keep on each plan.
+      </p>
+
+    </section>
+
+
+    <!-- Calculator Layout -->
+    <div class="layout">
+
+      <!-- Input Section -->
+      <section
+        class="card inputs"
+        aria-labelledby="inputs-title"
+      >
+
+        <h2 id="inputs-title" class="card-title">
+          Your numbers
+        </h2>
+
+
+        <!-- Price Input -->
+        <div class="field">
+
+          <div class="field-head">
+            <label for="price-num">Price per session</label>
+            <span class="unit">₹ / session</span>
+          </div>
+
+          <div class="slider-row">
+
+            <input
+              type="range"
+              id="price-range"
+              class="range"
+              min="500"
+              max="50000"
+              step="100"
+              value="5000"
+              aria-label="Price per session slider"
+            />
+
+            <div class="num-wrap" data-prefix="₹">
+
+              <input
+                type="number"
+                id="price-num"
+                class="num"
+                min="500"
+                max="50000"
+                step="100"
+                value="5000"
+                inputmode="numeric"
+              />
+
+            </div>
+
+          </div>
+
+          <p class="hint" id="price-hint">
+            Between ₹500 and ₹50,000
+          </p>
+
+          <p
+            class="error"
+            id="price-error"
+            role="alert"
+            hidden
+          ></p>
+
+        </div>
+
+
+        <!-- Sessions Input -->
+        <div class="field">
+
+          <div class="field-head">
+            <label for="sessions-num">Sessions per month</label>
+            <span class="unit">sessions / month</span>
+          </div>
+
+          <div class="slider-row">
+
+            <input
+              type="range"
+              id="sessions-range"
+              class="range"
+              min="1"
+              max="550"
+              step="1"
+              value="12"
+              aria-label="Sessions per month slider"
+            />
+
+            <div class="num-wrap">
+
+              <input
+                type="number"
+                id="sessions-num"
+                class="num"
+                min="1"
+                max="550"
+                step="1"
+                value="12"
+                inputmode="numeric"
+              />
+
+            </div>
+
+          </div>
+
+          <p class="hint" id="sessions-hint">
+            Between 1 and 550
+          </p>
+
+          <p
+            class="error"
+            id="sessions-error"
+            role="alert"
+            hidden
+          ></p>
+
+        </div>
+
+
+        <!-- Product Sales Input -->
+        <div class="field">
+
+          <div class="field-head">
+            <label for="sales-num">
+              Products, courses &amp; memberships
+            </label>
+
+            <span class="unit">₹ / month</span>
+          </div>
+
+          <div class="slider-row">
+
+            <input
+              type="range"
+              id="sales-range"
+              class="range"
+              min="0"
+              max="200000"
+              step="500"
+              value="0"
+              aria-label="Monthly product sales slider"
+            />
+
+            <div class="num-wrap" data-prefix="₹">
+
+              <input
+                type="number"
+                id="sales-num"
+                class="num"
+                min="0"
+                max="200000"
+                step="500"
+                value="0"
+                inputmode="numeric"
+              />
+
+            </div>
+
+          </div>
+
+          <p class="hint" id="sales-hint">
+            Downloads, video courses and memberships you sell monthly
+          </p>
+
+          <p
+            class="error"
+            id="sales-error"
+            role="alert"
+            hidden
+          ></p>
+
+        </div>
+
+      </section>
+
+
+
+      <!-- Result Section -->
+      <aside
+        class="card result"
+        aria-live="polite"
+      >
+
+        <div class="result-top">
+
+          <p class="result-label">
+            With Pro, you keep
+          </p>
+
+          <div
+            class="toggle"
+            role="group"
+            aria-label="Show earnings per"
+          >
+
+            <button
+              type="button"
+              class="toggle-btn is-active"
+              data-period="yearly"
+            >
+              Yearly
+            </button>
+
+            <button
+              type="button"
+              class="toggle-btn"
+              data-period="monthly"
+            >
+              Monthly
+            </button>
+
+          </div>
+
+        </div>
+
+
+        <p class="result-amount" id="result-amount">
+          ₹0
+        </p>
+
+        <p class="result-period" id="result-period">
+          per year
+        </p>
+
+        <p class="result-diff" id="result-diff">
+          —
+        </p>
+
+
+        <!-- Earnings Breakdown -->
+        <div class="breakdown">
+
+          <div class="breakdown-row">
+            <span>Starter</span>
+            <strong id="mini-starter">₹0</strong>
+          </div>
+
+          <div class="breakdown-row">
+            <span>Pro</span>
+            <strong id="mini-pro">₹0</strong>
+          </div>
+
+          <div class="breakdown-row">
+            <span>Typical platform</span>
+            <strong id="mini-typical">₹0</strong>
+          </div>
+
+        </div>
+
+      </aside>
+
+    </div>
+
+
+
+    <!-- Plans Section -->
+    <section
+      class="plans"
+      aria-labelledby="plans-title"
+    >
+
+      <h2 id="plans-title" class="section-title">
+        Plans that grow with you
+      </h2>
+
+
+      <div class="plan-grid">
+
+        <!-- Starter Plan -->
+        <article class="plan card">
+
+          <h3>Starter</h3>
+
+          <p class="plan-sub">
+            Free to start · 9% per appointment
+          </p>
+
+          <ul class="features">
+
+            <li>
+              9% per appointment, 12% on products (all-in)
+            </li>
+
+            <li>
+              Unlimited services, bookings &amp; products
+            </li>
+
+            <li>
+              Booking page + payments
+            </li>
+
+            <li>
+              24-hour and 1-hour reminders
+            </li>
+
+          </ul>
+
+          <button
+            class="btn btn-outline btn-block"
+            type="button"
+          >
+            Get started
+          </button>
+
+        </article>
+
+
+
+        <!-- Pro Plan -->
+        <article class="plan card plan-recommended">
+
+          <span class="badge">
+            Recommended
+          </span>
+
+          <h3>Pro</h3>
+
+          <p class="plan-sub">
+            0% on appointments · ₹1,199 / year
+          </p>
+
+          <ul class="features">
+
+            <li>
+              0% commission on appointments, no limit
+            </li>
+
+            <li>
+              6% on products, courses &amp; memberships
+            </li>
+
+            <li>
+              Client CRM + full history
+            </li>
+
+            <li>
+              Day-21 rebook automation
+            </li>
+
+            <li>
+              Priority support
+            </li>
+
+          </ul>
+
+          <button
+            class="btn btn-primary btn-block"
+            type="button"
+          >
+            Start on Pro
+          </button>
+
+        </article>
+
+      </div>
+
+    </section>
+
+
+
+    <!-- Earnings Comparison -->
+    <section
+      class="card compare"
+      aria-labelledby="compare-title"
+    >
+
+      <h2 id="compare-title" class="card-title">
+        Your earnings, side by side
+      </h2>
+
+
+      <div class="bar-list">
+
+        <div class="bar-row">
+
+          <span class="bar-label">Starter</span>
+
+          <div class="bar-track">
+            <div
+              class="bar-fill"
+              id="bar-starter"
+            ></div>
+          </div>
+
+          <span
+            class="bar-value"
+            id="bar-starter-val"
+          >
+            ₹0
+          </span>
+
+        </div>
+
+
+        <div class="bar-row">
+
+          <span class="bar-label">Pro</span>
+
+          <div class="bar-track">
+            <div
+              class="bar-fill bar-fill-primary"
+              id="bar-pro"
+            ></div>
+          </div>
+
+          <span
+            class="bar-value"
+            id="bar-pro-val"
+          >
+            ₹0
+          </span>
+
+        </div>
+
+
+        <div class="bar-row">
+
+          <span class="bar-label">Typical platform</span>
+
+          <div class="bar-track">
+            <div
+              class="bar-fill bar-fill-muted"
+              id="bar-typical"
+            ></div>
+          </div>
+
+          <span
+            class="bar-value"
+            id="bar-typical-val"
+          >
+            ₹0
+          </span>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+
+    <!-- Platform Comparison -->
+    <section
+      class="compare-platforms"
+      aria-labelledby="platform-title"
+    >
+
+      <h2 id="platform-title" class="section-title">
+        Platform fees per year vs Topmate
+      </h2>
+
+      <p class="section-sub">
+        At ₹5,000 a session and 12 sessions a month.
+      </p>
+
+
+      <!-- Desktop Table -->
+      <div class="table-wrap table-desktop">
+
+        <table>
+
+          <thead>
+
+            <tr>
+              <th>Option</th>
+              <th>How it charges</th>
+              <th class="num-col">Fees per year</th>
+            </tr>
+
+          </thead>
+
+
+          <tbody>
+
+            <tr>
+              <td>Topmate, your own link</td>
+              <td>10% of sales + 18% GST on fee</td>
+              <td class="num-col">₹84,960</td>
+            </tr>
+
+            <tr>
+              <td>Topmate, marketplace</td>
+              <td>20% of sales + 18% GST on fee</td>
+              <td class="num-col">₹1,69,920</td>
+            </tr>
+
+            <tr>
+              <td>Meeticulous Starter</td>
+              <td>9% per paid appointment</td>
+              <td class="num-col">₹64,800</td>
+            </tr>
+
+            <tr class="row-highlight">
+              <td>Meeticulous Pro</td>
+              <td>0% on appointments, flat yearly plan</td>
+              <td class="num-col">₹1,199</td>
+            </tr>
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+
+
+      <!-- Mobile Cards -->
+      <ul class="fee-cards table-mobile">
+
+        <li class="fee-card">
+
+          <div>
+            <strong>Topmate, your own link</strong>
+            <span>10% + 18% GST on fee</span>
+          </div>
+
+          <b>₹84,960</b>
+
+        </li>
+
+
+        <li class="fee-card">
+
+          <div>
+            <strong>Topmate, marketplace</strong>
+            <span>20% + 18% GST on fee</span>
+          </div>
+
+          <b>₹1,69,920</b>
+
+        </li>
+
+
+        <li class="fee-card">
+
+          <div>
+            <strong>Meeticulous Starter</strong>
+            <span>9% per paid appointment</span>
+          </div>
+
+          <b>₹64,800</b>
+
+        </li>
+
+
+        <li class="fee-card fee-card-highlight">
+
+          <div>
+            <strong>Meeticulous Pro</strong>
+            <span>0% on appointments</span>
+          </div>
+
+          <b>₹1,199</b>
+
+        </li>
+
+      </ul>
+
+    </section>
+
+
+
+    <!-- Calculation Details -->
+    <details class="details card">
+
+      <summary>
+        How we calculate this
+      </summary>
+
+      <p>
+        This is an illustration, not a quote. It assumes 18% GST,
+        a roughly 2% payment gateway charge, a PAN on file and no GST
+        registration. Product, course and membership sales are shown
+        after the all-in commission (12% Starter, 6% Pro).
+        Payment gateway charges apply on every platform and are left
+        out of the Topmate figures.
+      </p>
+
+    </details>
+
+
+  </main>
+
+
+
+  <!-- Footer -->
+  <footer class="site-footer">
+
+    <div class="container">
+
+      <p>
+        © 2026 Meeticulous. All rights reserved.
+      </p>
+
+    </div>
+
+  </footer>
+
+
+
+  <!-- JavaScript -->
+  <script src="script.js"></script>
+
+</body>
+</html>
+```
